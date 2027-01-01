@@ -169,7 +169,7 @@ rpds = { default-features = false, git = "https://github.com/White-Green/rpds", 
 serde = { default-features = false, version = "1.0.218" }
 serde_json = "1.0.139"
 serde_repr = "0.1.19"
-smallvec = "1.14"
+smallvec = "2.0"
 spirv-std = { git = "https://github.com/Rust-GPU/rust-gpu", rev = "7fa56ad6e862cfde7938295fd6daccc2cd89a7fc" }
 swash = { default-features = false, features = [
   "scale",

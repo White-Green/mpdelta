@@ -121,7 +121,6 @@ impl<'a> Iterator for RichTextParser<'a> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use smallvec::smallvec;
 
     #[test]
     fn test_parse() {
@@ -129,7 +128,7 @@ mod tests {
             parse("Hello, <b>world</b>!").collect::<Vec<_>>(),
             vec![
                 RichTextToken::Text("Hello, "),
-                RichTextToken::TagOpen { raw: "<b>", tag_name: "b", value: smallvec![] },
+                RichTextToken::TagOpen { raw: "<b>", tag_name: "b", value: SmallVec::new() },
                 RichTextToken::Text("world"),
                 RichTextToken::TagClose { raw: "</b>", tag_name: Some("b") },
                 RichTextToken::Text("!"),
@@ -141,7 +140,7 @@ mod tests {
                 RichTextToken::TagOpen {
                     raw: "<color=white>",
                     tag_name: "color",
-                    value: smallvec!["white"],
+                    value: SmallVec::from(["white"]),
                 },
                 RichTextToken::TagClose { raw: "</color>", tag_name: Some("color") },
             ]
@@ -152,7 +151,7 @@ mod tests {
                 RichTextToken::TagOpen {
                     raw: "<color=white>",
                     tag_name: "color",
-                    value: smallvec!["white"],
+                    value: SmallVec::from(["white"]),
                 },
                 RichTextToken::Text("<"),
                 RichTextToken::Text("</color>"),
@@ -164,7 +163,7 @@ mod tests {
                 RichTextToken::TagOpen {
                     raw: "< text_color = wh\\>ite>",
                     tag_name: "text_color",
-                    value: smallvec![" wh", ">ite"],
+                    value: SmallVec::from([" wh", ">ite"]),
                 },
                 RichTextToken::Text("<"),
                 RichTextToken::TagClose { raw: "</ text_color >", tag_name: Some("text_color") },

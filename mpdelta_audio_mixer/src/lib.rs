@@ -4,7 +4,7 @@ use mpdelta_core_audio::multi_channel_audio::{MultiChannelAudio, MultiChannelAud
 use mpdelta_core_audio::{AudioProvider, AudioType};
 use mpdelta_dsp::{Resample, WindowFunction};
 use mpdelta_renderer::{AudioCombinerParam, AudioCombinerRequest, Combiner, CombinerBuilder, GlobalTime, LocalTime, TimeStretch};
-use smallvec::{smallvec, SmallVec};
+use smallvec::SmallVec;
 use std::cmp::Ordering;
 use std::future::Future;
 use std::ops::{Add, Mul};
@@ -160,7 +160,7 @@ where
             let Ok(resample) = Resample::builder(audio_sample_rate_scaled, sample_rate).build::<T>() else {
                 continue;
             };
-            let mut resample: SmallVec<_, 6> = smallvec![resample; buffer.channels()];
+            let mut resample: SmallVec<_, 6> = std::iter::repeat_n(resample, buffer.channels()).collect();
             let default_buffer_len = resample[0].default_buffer_len();
 
             let compute_base_time = audio_compute_start.value().floor_to_denominator(audio_sample_rate);

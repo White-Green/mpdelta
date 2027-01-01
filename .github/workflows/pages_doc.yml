@@ -85,34 +85,17 @@ jobs:
             ~/.cache/rust-gpu/
           key: ${{ runner.os }}-cargo-${{ steps.main_toolchain_version.outputs.rustc_version }}-doc-${{ hashFiles('**/Cargo.lock') }}
 
-      - name: Get cargo-vcpkg version
-        id: cargo-vcpkg-version
+      - name: Calculate vcpkg ABI hashes
         run: |
-          set -euo pipefail
-          version="$(cargo +nightly metadata --no-deps --format-version 1 | jq -er '.metadata["cargo-binaries"]["cargo-vcpkg"]')"
-          echo "version=${version}" >> "$GITHUB_OUTPUT"
-          echo "cargo-vcpkg ${version}"
-
-      - name: Cache cargo-vcpkg
-        id: cache-cargo-vcpkg
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            ~/.cargo/bin/cargo-vcpkg
-          key: ${{ runner.os }}-cargo-vcpkg-${{ steps.cargo-vcpkg-version.outputs.version }}
-
-      - name: Install cargo-vcpkg if cache miss
-        if: steps.cache-cargo-vcpkg.outputs.cache-hit != 'true'
-        run: cargo +nightly install cargo-vcpkg --version "$CARGO_VCPKG_VERSION" --locked
-        env:
-          CARGO_VCPKG_VERSION: ${{ steps.cargo-vcpkg-version.outputs.version }}
+          vcpkg install --triplet=x64-linux --dry-run --x-write-nuget-packages-config=packages.config
+          test -s packages.config
 
       - name: Restore cache vcpkg binaries
         if: ${{ github.ref_name != github.event.repository.default_branch }}
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/vcpkg-binary-cache
-          key: ${{ runner.os }}-${{ runner.arch }}-vcpkg-${{ hashFiles('mpdelta_common/mpdelta_ffmpeg/Cargo.toml') }}
+          key: ${{ runner.os }}-${{ runner.arch }}-vcpkg-${{ hashFiles('packages.config') }}
           restore-keys: ${{ runner.os }}-${{ runner.arch }}-vcpkg-
 
       - name: Cache vcpkg binaries
@@ -120,15 +103,14 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/vcpkg-binary-cache
-          key: ${{ runner.os }}-${{ runner.arch }}-vcpkg-${{ hashFiles('mpdelta_common/mpdelta_ffmpeg/Cargo.toml') }}
+          key: ${{ runner.os }}-${{ runner.arch }}-vcpkg-${{ hashFiles('packages.config') }}
 
-      - name: Build FFmpeg with vcpkg
+      - name: Install FFmpeg with vcpkg
         run: |
           mkdir -p "$VCPKG_DEFAULT_BINARY_CACHE"
-          cargo +nightly vcpkg build --manifest-path mpdelta_common/mpdelta_ffmpeg/Cargo.toml
-          echo "PKG_CONFIG_PATH=$VCPKG_ROOT/installed/x64-linux/lib/pkgconfig" >> "$GITHUB_ENV"
+          vcpkg install --triplet=x64-linux
+          echo "PKG_CONFIG_PATH=$GITHUB_WORKSPACE/vcpkg_installed/x64-linux/lib/pkgconfig" >> "$GITHUB_ENV"
         env:
-          VCPKG_ROOT: ${{ runner.temp }}/vcpkg
           VCPKG_DEFAULT_BINARY_CACHE: ${{ runner.temp }}/vcpkg-binary-cache
 
       - name: Build documentation

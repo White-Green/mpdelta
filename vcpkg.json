@@ -1,0 +1,9 @@
+{
+  "builtin-baseline": "6070d5cb2f818921c10ccdf6f35f3415a2503369",
+  "dependencies": [
+    {
+      "name": "ffmpeg",
+      "features": ["avcodec", "swresample", "swscale", "openh264", "zlib"]
+    }
+  ]
+}

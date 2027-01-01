@@ -160,7 +160,7 @@ where
             let Ok(resample) = Resample::builder(audio_sample_rate_scaled, sample_rate).build::<T>() else {
                 continue;
             };
-            let mut resample: SmallVec<[_; 6]> = smallvec![resample; buffer.channels()];
+            let mut resample: SmallVec<_, 6> = smallvec![resample; buffer.channels()];
             let default_buffer_len = resample[0].default_buffer_len();
 
             let compute_base_time = audio_compute_start.value().floor_to_denominator(audio_sample_rate);
@@ -195,10 +195,10 @@ where
                 let (i, n) = (time_map.map_inverse(audio_compute_start.into()).time() - time_map.map_inverse(TimelineTime::new(compute_base_time).into()).into()).value().deconstruct_with_round(sample_rate);
                 i as usize * sample_rate as usize + n as usize
             };
-            let mut resample = resample.iter_mut().map(|resample| resample.skip(skip)).collect::<SmallVec<[_; 6]>>();
+            let mut resample = resample.iter_mut().map(|resample| resample.skip(skip)).collect::<SmallVec<_, 6>>();
             buffer.resize(0, T::default());
             let len = iter::from_fn(|| {
-                let sample = resample.iter_mut().map(|resample| resample.next()).collect::<Option<SmallVec<[_; 6]>>>()?;
+                let sample = resample.iter_mut().map(|resample| resample.next()).collect::<Option<SmallVec<_, 6>>>()?;
                 buffer.push(&sample);
                 Some(())
             })

@@ -3405,7 +3405,6 @@ dependencies = [
  "mpdelta_renderer",
  "shader_composite_operation",
  "shader_texture_drawing",
- "smallvec 2.0.0",
  "tokio",
  "vulkano",
  "vulkano-util",

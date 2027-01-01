@@ -8,7 +8,7 @@ pub struct RichTextParser<'a> {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum RichTextToken<'a> {
     Text(&'a str),
-    TagOpen { raw: &'a str, tag_name: &'a str, value: SmallVec<[&'a str; 1]> },
+    TagOpen { raw: &'a str, tag_name: &'a str, value: SmallVec<&'a str, 1> },
     TagClose { raw: &'a str, tag_name: Option<&'a str> },
 }
 

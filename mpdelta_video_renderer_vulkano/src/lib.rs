@@ -6,7 +6,6 @@ use mpdelta_core_vulkano::ImageType;
 use mpdelta_renderer::{Combiner, CombinerBuilder, ImageCombinerParam, ImageCombinerRequest, ImageSizeRequest};
 use shader_composite_operation::CompositeOperationConstant;
 use shader_texture_drawing::TextureDrawingConstant;
-use smallvec::smallvec;
 use std::cmp::Ordering;
 use std::future::Future;
 use std::sync::Arc;
@@ -76,13 +75,13 @@ impl SharedResource {
         let texture_drawing_shader = unsafe { ShaderModule::new(Arc::clone(&device), ShaderModuleCreateInfo::new(&bytes_to_words(include_bytes!(env!("SHADER_PATH_TEXTURE_DRAWING"))).unwrap())).unwrap() };
         let vertex_shader = texture_drawing_shader.entry_point("shader::main_vs").unwrap();
         let fragment_shader = texture_drawing_shader.entry_point("shader::main_fs").unwrap();
-        let shader_stages = smallvec![PipelineShaderStageCreateInfo::new(vertex_shader), PipelineShaderStageCreateInfo::new(fragment_shader)];
+        let shader_stages = [PipelineShaderStageCreateInfo::new(vertex_shader), PipelineShaderStageCreateInfo::new(fragment_shader)];
         let pipeline_layout = PipelineLayout::new(Arc::clone(&device), PipelineDescriptorSetLayoutCreateInfo::from_stages(&shader_stages).into_pipeline_layout_create_info(Arc::clone(&device)).unwrap()).unwrap();
         let texture_drawing_pipeline = GraphicsPipeline::new(
             Arc::clone(&device),
             None,
             GraphicsPipelineCreateInfo {
-                stages: shader_stages,
+                stages: shader_stages.into_iter().collect(),
                 vertex_input_state: Some(VertexInputState::new()),
                 input_assembly_state: Some(InputAssemblyState {
                     topology: PrimitiveTopology::TriangleStrip,
@@ -344,11 +343,13 @@ impl Combiner<ImageType> for ImageCombiner {
             builder
                 .set_viewport(
                     0,
-                    smallvec![Viewport {
+                    [Viewport {
                         offset: [0., 0.],
                         extent: [image_size_request.width, image_size_request.height],
                         depth_range: 0.0..=1.0,
-                    }],
+                    }]
+                    .into_iter()
+                    .collect(),
                 )
                 .unwrap();
             builder.push_constants(Arc::clone(shared_resource.texture_drawing_pipeline.layout()), 0, TextureDrawingConstant { transform_matrix }).unwrap();

@@ -462,7 +462,7 @@ trait PackedAudioFrame<T> {
 
 trait PlanarAudioFrame<T> {
     fn pts(&self) -> i64;
-    fn samples(&self) -> SmallVec<[&[T]; 6]>;
+    fn samples(&self) -> SmallVec<&[T], 6>;
 }
 
 impl<T: audio::Sample> PackedAudioFrame<T> for &frame::Audio {
@@ -488,7 +488,7 @@ impl<T: audio::Sample> PlanarAudioFrame<T> for &frame::Audio {
         frame::Frame::pts(self).unwrap()
     }
 
-    fn samples(&self) -> SmallVec<[&[T]; 6]> {
+    fn samples(&self) -> SmallVec<&[T], 6> {
         (0..frame::Audio::channels(self)).map(|p| self.plane::<T>(p as usize)).collect()
     }
 }
@@ -699,7 +699,7 @@ mod tests {
             fn pts(&self) -> i64 {
                 self.pts
             }
-            fn samples(&self) -> SmallVec<[&[FormalExpression]; 6]> {
+            fn samples(&self) -> SmallVec<&[FormalExpression], 6> {
                 [self.samples1, self.samples2].into_iter().collect()
             }
         }

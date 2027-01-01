@@ -16,7 +16,6 @@ shader_composite_operation = { default-features = false, path = "shaders/composi
 shader_texture_drawing = { default-features = false, features = [
   "spirv-std",
 ], path = "shaders/texture_drawing", version = "*" }
-smallvec = { workspace = true }
 vulkano = { workspace = true }
 
 [build-dependencies]

@@ -24,7 +24,7 @@ use mpdelta_core::time_split_value_persistent;
 use mpdelta_core_vulkano::ImageType;
 use rpds::Vector;
 use shader_font_rendering::{Constant, FontVertex, GlyphStyle};
-use smallvec::{smallvec, SmallVec};
+use smallvec::SmallVec;
 use std::borrow::Cow;
 use std::collections::hash_map::Entry;
 use std::collections::HashMap;
@@ -203,13 +203,13 @@ impl TextRenderer {
                     },
                 ),
             ]);
-        let shader_stages = smallvec![PipelineShaderStageCreateInfo::new(vertex_shader), PipelineShaderStageCreateInfo::new(fragment_shader)];
+        let shader_stages = [PipelineShaderStageCreateInfo::new(vertex_shader), PipelineShaderStageCreateInfo::new(fragment_shader)];
         let pipeline_layout = PipelineLayout::new(Arc::clone(device), PipelineDescriptorSetLayoutCreateInfo::from_stages(&shader_stages).into_pipeline_layout_create_info(Arc::clone(device)).unwrap()).unwrap();
         let pipeline = GraphicsPipeline::new(
             Arc::clone(device),
             None,
             GraphicsPipelineCreateInfo {
-                stages: shader_stages,
+                stages: shader_stages.into_iter().collect(),
                 vertex_input_state: Some(vertex_input_state),
                 input_assembly_state: Some(InputAssemblyState::default()),
                 viewport_state: Some(ViewportState::default()),
@@ -332,7 +332,7 @@ where
         let result = builder.shape(&fonts, width as f32);
         let mut fill = FillTessellator::new();
         let mut stroke = StrokeTessellator::new();
-        let mut buffers = SmallVec::<[_; 4]>::new();
+        let mut buffers = SmallVec::<_, 4>::new();
         let mut scaler_context = ScaleContext::new();
         let mut scaler = scaler_context.builder(fonts[0]).build();
         let mut scaler_font_id = 0;
@@ -430,7 +430,7 @@ where
 
         get_or_create_buffer!(vertex_buffer, vertex_buffer_lock, self.vertex_buffer_queue, self.memory_allocator, vertex_buffer_len, BufferUsage::VERTEX_BUFFER);
         get_or_create_buffer!(index_buffer, index_buffer_lock, self.index_buffer_queue, self.memory_allocator, index_buffer_len, BufferUsage::INDEX_BUFFER);
-        let mut index_range = SmallVec::<[_; 4]>::with_capacity(buffers.len());
+        let mut index_range = SmallVec::<_, 4>::with_capacity(buffers.len());
         let mut v = &mut vertex_buffer_lock[..];
         let mut i = &mut index_buffer_lock[..];
         let mut vertex_offset = 0;
@@ -502,11 +502,13 @@ where
             builder
                 .set_viewport(
                     0,
-                    smallvec![Viewport {
+                    [Viewport {
                         offset: [0., 0.],
                         extent: [width as f32, height as f32],
                         depth_range: 0.0..=1.0,
-                    }],
+                    }]
+                    .into_iter()
+                    .collect(),
                 )
                 .unwrap();
             let set = DescriptorSet::new(

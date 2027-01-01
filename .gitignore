@@ -9,6 +9,7 @@
 !/rust-toolchain.toml
 !/rustfmt.toml
 !/taplo.toml
+!/vcpkg.json
 !/mpdelta
 !/mpdelta_audio_mixer
 !/mpdelta_build_utils

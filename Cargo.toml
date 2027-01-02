@@ -75,35 +75,35 @@ cargo-nextest = "0.9.143"
 taplo-cli = "0.10.0"
 
 [workspace.dependencies]
-arc-swap = "1.7.1"
-arrayvec = { default-features = false, version = "0.7.6" }
-ash = { features = ["linked"], version = "0.38.0" }
-assert_matches = "1.5.0"
-async-trait = "0.1.86"
-bitflags = "2.8.0"
-bytemuck = "1.21.0"
-bytemuck_derive = "1.8.1"
+arc-swap = "=1.9.5"
+arrayvec = { default-features = false, version = "=0.7.9" }
+ash = { features = ["linked"], version = "=0.38.0" }
+assert_matches = "=1.5.0"
+async-trait = "=0.1.96"
+bitflags = "=2.13.4"
+bytemuck = "=1.25.2"
+bytemuck_derive = "=1.12.1"
 cargo-gpu-install = { git = "https://github.com/Rust-GPU/rust-gpu", rev = "7fa56ad6e862cfde7938295fd6daccc2cd89a7fc" }
-cgmath = { features = ["serde"], version = "0.18.0" }
-ciborium = "0.2.2"
+cgmath = { features = ["serde"], version = "=0.18.0" }
+ciborium = "=0.2.2"
 clap = { default-features = false, features = [
   "derive",
   "std",
-], version = "4.5.30" }
-cpal = "0.15.3"
-crossbeam-queue = { version = "0.3.12" }
-crossbeam-utils = { default-features = false, version = "0.8.21" }
-dashmap = "6.1.0"
-dyn-eq = { default-features = false, version = "0.1.3" }
-dyn-hash = "1.0.0"
-eframe = { features = ["wgpu"], version = "0.31.1" }
-egui = { default-features = false, version = "0.31.1" }
-egui-wgpu = { version = "0.31.1" }
+], version = "=4.5.30" }
+cpal = "=0.15.3"
+crossbeam-queue = { version = "=0.3.14" }
+crossbeam-utils = { default-features = false, version = "=0.8.23" }
+dashmap = "=6.2.1"
+dyn-eq = { default-features = false, version = "=0.1.4" }
+dyn-hash = "=1.0.0"
+eframe = { features = ["wgpu"], version = "=0.31.1" }
+egui = { default-features = false, version = "=0.31.1" }
+egui-wgpu = { version = "=0.31.1" }
 egui_image_renderer = { git = "https://github.com/White-Green/egui_image_renderer", rev = "affa8a16e06240e92e86ef131989f01dffca38e9" }
-emath = "0.31.1"
+emath = "=0.31.1"
 erased-serde = { default-features = false, features = [
   "alloc",
-], version = "0.4.5" }
+], version = "=0.4.12" }
 ffmpeg-next = { default-features = false, features = [
   "format",
   "software-resampling",
@@ -112,17 +112,17 @@ ffmpeg-next = { default-features = false, features = [
 ffmpeg-sys-next = { default-features = false, features = [
   "static",
 ], version = "=9.0.0" }
-font-kit = "0.14.2"
-futures = { default-features = false, version = "0.3.31" }
-glam = { default-features = false, features = ["libm"], version = "0.33.6" }
-hound = "3.5.1"
-icu_properties = "2.3.0"
-icu_segmenter = "2.3.0"
-image = { default-features = false, features = ["png"], version = "0.25.5" }
-indexmap = "2.7.1"
-lyon_tessellation = { default-features = false, version = "1.0.15" }
-memmap2 = "0.9.5"
-moka = { default-features = false, features = ["future"], version = "0.12.10" }
+font-kit = "=0.14.3"
+futures = { default-features = false, version = "=0.3.34" }
+glam = { default-features = false, features = ["libm"], version = "=0.33.12" }
+hound = "=3.5.1"
+icu_properties = "=2.4.0"
+icu_segmenter = "=2.4.0"
+image = { default-features = false, features = ["png"], version = "=0.25.10" }
+indexmap = "=2.15.0"
+lyon_tessellation = { default-features = false, version = "=1.0.23" }
+memmap2 = "=0.9.12"
+moka = { default-features = false, features = ["future"], version = "=0.12.16" }
 mpdelta_async_runtime = { path = "mpdelta_common/mpdelta_async_runtime" }
 mpdelta_audio_mixer = { path = "mpdelta_audio_mixer" }
 mpdelta_component_common = { path = "mpdelta_components/common" }
@@ -153,38 +153,38 @@ mpdelta_video_renderer_vulkano = { path = "mpdelta_video_renderer_vulkano" }
 nalgebra = { default-features = false, features = [
   "sparse",
   "std",
-], version = "0.35.0" }
-num = { default-features = false, version = "0.4.3" }
-ordered-float = { default-features = false, version = "5.0.0" }
-phf = { default-features = false, features = ["macros"], version = "0.14.0" }
-proptest = { default-features = false, features = ["std"], version = "1.6.0" }
-proptest-derive = "0.9.0"
-rayon = "1.10.0"
-regex = "1.11.1"
+], version = "=0.35.0" }
+num = { default-features = false, version = "=0.4.3" }
+ordered-float = { default-features = false, version = "=5.5.1" }
+phf = { default-features = false, features = ["macros"], version = "=0.14.0" }
+proptest = { default-features = false, features = ["std"], version = "=1.12.0" }
+proptest-derive = "=0.9.0"
+rayon = "=1.12.0"
+regex = "=1.13.2"
 rfd = { default-features = false, features = [
   "file-handle-inner",
   "gtk3",
-], version = "0.18.0" }
+], version = "=0.18.0" }
 rpds = { default-features = false, git = "https://github.com/White-Green/rpds", rev = "5d99c47f2a3ca2084ad85e66cbe37010191e853a" }
-serde = { default-features = false, version = "1.0.218" }
-serde_json = "1.0.139"
-serde_repr = "0.1.19"
-smallvec = "2.0"
+serde = { default-features = false, version = "=1.0.230" }
+serde_json = "=1.0.158"
+serde_repr = "=0.1.21"
+smallvec = "=2.0.0"
 spirv-std = { git = "https://github.com/Rust-GPU/rust-gpu", rev = "7fa56ad6e862cfde7938295fd6daccc2cd89a7fc" }
 swash = { default-features = false, features = [
   "scale",
   "std",
-], version = "0.2.0" }
-thiserror = "2.0.11"
-time = "0.3.37"
-tokio = { features = ["fs", "macros", "time"], version = "1.43.0" }
-uuid = { default-features = false, version = "1.14.0" }
-vulkano = { default-features = false, version = "0.35.1" }
-vulkano-util = "0.35.0"
+], version = "=0.2.11" }
+thiserror = "=2.0.30"
+time = "=0.3.55"
+tokio = { features = ["fs", "macros", "time"], version = "=1.55.1" }
+uuid = { default-features = false, version = "=1.30.1" }
+vulkano = { default-features = false, version = "=0.35.2" }
+vulkano-util = "=0.35.0"
 wgpu = { default-features = false, features = [
   "vulkan-portability",
-], version = "24.0.3" }
-winit = { default-features = false, version = "0.30.10" }
+], version = "=24.0.5" }
+winit = { default-features = false, version = "=0.30.13" }
 
 [patch.crates-io]
 ffmpeg-sys-next = { branch = "ffmpeg9", git = "https://github.com/White-Green/rust-ffmpeg-sys" }

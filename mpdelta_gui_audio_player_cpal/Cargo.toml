@@ -16,7 +16,7 @@ thiserror = { workspace = true }
 tokio = { features = ["rt"], workspace = true }
 
 [target.'cfg(loom)'.dependencies]
-loom = "0.7.2"
+loom = "=0.7.3"
 
 [lints.rust]
 unexpected_cfgs = { check-cfg = ['cfg(loom)'], level = "deny" }

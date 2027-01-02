@@ -89,7 +89,7 @@ ciborium = "=0.2.2"
 clap = { default-features = false, features = [
   "derive",
   "std",
-], version = "=4.5.30" }
+], version = "=4.6.10" }
 cpal = "=0.15.3"
 crossbeam-queue = { version = "=0.3.14" }
 crossbeam-utils = { default-features = false, version = "=0.8.23" }

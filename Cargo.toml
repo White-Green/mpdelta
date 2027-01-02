@@ -90,7 +90,7 @@ clap = { default-features = false, features = [
   "derive",
   "std",
 ], version = "=4.6.10" }
-cpal = "=0.15.3"
+cpal = "=0.18.2"
 crossbeam-queue = { version = "=0.3.14" }
 crossbeam-utils = { default-features = false, version = "=0.8.23" }
 dashmap = "=6.2.1"
